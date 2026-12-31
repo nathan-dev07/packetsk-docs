@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PacketSK docs</title>
+<meta name="description" content="Documentation for PacketSK, a Skript addon that reads, changes, cancels, creates and sends Minecraft packets.">
+<meta property="og:title" content="PacketSK docs"><meta property="og:description" content="Read, change, cancel, create and send packets with Skript.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='1' y='4' width='22' height='16' rx='4' fill='%2340b580'/%3E%3Cpath d='M6 10h9m-3-3 3 3-3 3' stroke='%23121212' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root{color-scheme:dark;--bg:#121212;--side:#191919;--ink:#ebebeb;--dim:#a6a6a6;--line:#2b2b2b;--code:#191919;--sec:#212121;--hov:#2a2a2a;--ac:#40b580;--acbg:#40b5801a;--info:#4c8dff;--out:#8ab4ff;--outbg:#1c2536;--in:#f09ad3;--inbg:#33202e;--str:#8fd6b4;--num:#f0b98a}
+:root.light{color-scheme:light;--bg:#f5f5f5;--side:#f1f1f1;--ink:#171717;--dim:#646464;--line:#dfdfdf;--code:#f1f1f1;--sec:#ebebeb;--hov:#e4e4e4;--ac:#1c7a50;--acbg:#1c7a501f;--info:#2563eb;--out:#1d5fd6;--outbg:#dfe9fb;--in:#a62c81;--inbg:#f8e0f0;--str:#0b7050;--num:#9c4600}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:40px;overflow-y:scroll;scrollbar-gutter:stable}html.lock{overflow:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 Geist,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;font-weight:500;text-decoration:underline;text-decoration-color:var(--ac);text-decoration-thickness:1.5px;text-underline-offset:4px}main a:hover{color:var(--ac)}
+button,input,select{font:inherit;color:inherit}:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+code{font:.86em 'JetBrains Mono',ui-monospace,monospace;background:var(--sec);border:1px solid var(--line);padding:.1em .35em;border-radius:5px;overflow-wrap:anywhere}
+svg.i{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style><script>try{if(localStorage.getItem("theme")=="light")document.documentElement.classList.add("light");if(localStorage.getItem("slim"))document.documentElement.classList.add("slim")}catch{}</script></head><body>
+<style>
+#side{position:fixed;inset:0 auto 0 0;width:268px;z-index:6;background:var(--side);border-right:1px solid var(--line);display:flex;flex-direction:column;font-size:14px;line-height:20px}
+.top{padding:14px 16px 0;display:grid;gap:12px}.brand{display:flex;align-items:center;gap:9px;height:32px}.brand a{font-size:15px;font-weight:500;text-decoration:none;display:flex;align-items:center;gap:9px;margin-right:auto}.brand a svg{width:22px;height:22px}
+.ib{width:34px;height:34px;flex:none;display:grid;place-items:center;border:0;border-radius:8px;background:none;color:var(--dim);cursor:pointer}.ib:hover{background:var(--hov);color:var(--ink)}
+.bx{height:38px;width:100%;border:1px solid var(--line);border-radius:8px;background:var(--sec);padding:0 10px;display:flex;align-items:center;gap:9px;font-weight:500;text-decoration:none;cursor:pointer;text-align:left}.bx:hover{background:var(--hov)}.bx .e{margin-left:auto;color:var(--dim);width:14px;height:14px}
+#open{color:var(--dim);font-weight:400}#open span{margin-left:auto;display:flex;gap:4px}kbd{font:12px 'JetBrains Mono',monospace;border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:1px 6px}
+.ver{position:relative;padding:0}.ver>svg{position:absolute;left:10px;color:var(--ac);pointer-events:none}.ver>.e{left:auto;right:11px;color:var(--dim)}#ver{appearance:none;width:100%;height:100%;border:0;background:none;border-radius:8px;padding:0 30px 0 35px;font-weight:500;cursor:pointer}#ver option{background:var(--bg);color:var(--ink)}
+nav{flex:1;overflow:auto;padding:14px 16px 24px;scrollbar-width:thin;scrollbar-color:var(--line) transparent;-webkit-mask:linear-gradient(transparent,#000 12px);mask:linear-gradient(transparent,#000 12px)}
+nav h2{font-size:14px;font-weight:500;margin:22px 8px 6px}nav h2:first-child{margin-top:6px}
+nav a,nav summary{display:flex;align-items:center;gap:9px;padding:8px;border-radius:8px;color:var(--dim);font-weight:400;text-decoration:none;cursor:pointer;list-style:none}nav summary::-webkit-details-marker{display:none}nav a:hover,nav summary:hover{background:var(--hov);color:var(--ink)}nav a.on{background:var(--acbg);color:var(--ac)}
+nav summary span{margin-left:auto;font-size:12.5px}nav summary .e{width:15px;height:15px;transition:transform .15s}nav details[open] .e{transform:rotate(90deg)}
+nav details a{margin-left:15px;border-left:1px solid var(--line);border-radius:0 8px 8px 0;padding:7px 8px 7px 15px}nav details a.on{border-left-color:var(--ac)}
+.foot{margin:0 16px 14px;border:1px solid var(--line);border-radius:8px;background:var(--sec);display:flex;align-items:center;height:36px;padding-left:10px;font-size:13px;color:var(--dim)}.foot a{font-weight:400;text-decoration:none;margin-right:auto;display:flex;gap:8px;align-items:center}.foot a:hover{color:var(--ink)}
+#theme{display:flex;gap:2px;border:0;border-left:1px solid var(--line);background:none;height:100%;align-items:center;padding:0 4px;cursor:pointer;color:var(--dim)}#theme span{width:26px;height:26px;border-radius:6px;display:grid;place-items:center}#theme svg{width:14px;height:14px}:root:not(.light) #theme .moon,.light #theme .sun{background:var(--hov);color:var(--ink)}
+#expand{display:none;position:fixed;left:12px;top:12px;z-index:5;border:1px solid var(--line);background:var(--side)}
+header,#mt,#shade{display:none}
+.wrap{margin-left:268px;display:grid;grid-template-columns:minmax(0,1fr) 268px;transition:margin .2s}
+.slim #side{transform:translateX(-100%);visibility:hidden}.slim #expand{display:grid}.slim .wrap{margin-left:0}#side{transition:transform .2s,visibility .2s}
+main{padding:48px 34px 80px;max-width:904px;width:100%;margin:0 auto}
+main h1{font-size:28px;line-height:1.35;font-weight:600;margin:0 0 14px;overflow-wrap:anywhere}main h1::before{content:attr(data-g);display:block;font-size:14px;font-weight:500;line-height:20px;color:var(--ac);margin-bottom:16px}
+main h2{font-size:24px;line-height:1.33;font-weight:600;margin:44px 0 14px}main h3{font-size:19px;line-height:1.5;font-weight:600;margin:32px 0 8px}main p,main ul,main ol{margin:0 0 18px}main li{margin:7px 0;padding-left:4px}main ul,main ol{padding-left:22px}main li::marker{color:var(--dim)}
+main p.lead{font-size:18px;line-height:28px;color:var(--dim);margin-bottom:30px}
+.code{margin:16px 0 22px;border:1px solid var(--line);border-radius:12px;background:var(--code);overflow:hidden}.cap{display:flex;align-items:center;gap:8px;height:39px;padding:0 6px 0 15px;border-bottom:1px solid var(--line);font-size:13.5px;color:var(--dim)}.cap .ib{margin-left:auto;width:30px;height:30px}.cap .ib svg{width:15px;height:15px}.cap .ok2,.done .cp{display:none}.done .ok2{display:block;color:var(--ac)}
+.code pre{margin:0;padding:14px 16px;overflow-x:auto;font:13.5px/1.6 'JetBrains Mono',ui-monospace,monospace;tab-size:4}
+.k{color:var(--out)}.f{color:var(--in)}.s{color:var(--str)}.n{color:var(--num)}.v{font-weight:500}
+.tag{display:inline-block;font-size:13px;line-height:20px;font-weight:500;padding:2px 8px;border-radius:6px;background:var(--outbg);color:var(--out)}.tag.in{background:var(--inbg);color:var(--in)}
+.note{position:relative;border:1px solid var(--line);background:var(--side);border-radius:12px;padding:13px 16px 13px 26px;margin:18px 0;font-size:14.5px;line-height:1.6;color:var(--dim)}.note::before{content:"";position:absolute;left:9px;top:10px;bottom:10px;width:2px;border-radius:2px;background:var(--info)}.note p{margin:0}.note p+p{margin-top:8px}.note a,.note code{color:var(--ink)}
+.ok{font-size:14px;color:var(--dim)}
+.dia{overflow-x:auto}table{border-collapse:separate;border-spacing:0;width:100%;font-size:14px;line-height:24px;margin:16px 0 22px;border:1px solid var(--line);border-radius:8px;background:var(--side);overflow:hidden}th{text-align:left;font-weight:600;background:var(--sec)}th,td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}th+th,td+td{border-left:1px solid var(--line)}tr:last-child>td{border-bottom:0}td:first-child{width:36%}
+.dia{border:1px solid var(--line);border-radius:12px;background:var(--side);padding:16px;margin:18px 0 24px}.dia svg{display:block;width:100%;min-width:540px;height:auto}
+.dia text{font:600 14px Geist,sans-serif;fill:var(--ink)}.dia .m{font:13px 'JetBrains Mono',monospace}.dia .d{fill:var(--dim);font-weight:400;font-size:12.5px}.dia .b{fill:var(--bg);stroke:var(--line);stroke-width:1.5}.dia .b2{fill:var(--sec);stroke:var(--dim);stroke-width:1.8}.dia .ln{stroke:var(--dim);stroke-width:1.8;stroke-linecap:round;fill:none}.dia .scr{fill:var(--bg)}
+.dia .o{stroke:var(--out);fill:none;stroke-width:2}.dia .r{stroke:var(--in);fill:none;stroke-width:2}.dia .po{fill:var(--outbg);stroke:var(--out)}.dia .pi{fill:var(--inbg);stroke:var(--in)}.dia .tk{fill:var(--out)}.dia .tf{fill:var(--in)}.dia .tn{fill:var(--num)}
+.go{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}.go a{border:1px solid var(--line);border-radius:12px;background:var(--side);padding:16px;text-decoration:none;font-size:14px;line-height:20px;transition:background .15s}.go a:hover{background:var(--hov);color:inherit}.go i{width:30px;height:30px;display:grid;place-items:center;border:1px solid var(--line);border-radius:8px;background:var(--sec);color:var(--dim);margin-bottom:9px;box-shadow:0 1px 3px #0002}.go span{display:block;font-weight:400;color:var(--dim);margin-top:4px}
+.pn{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:52px}.pn a{border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;font-size:14px;line-height:20px}.pn a:hover{background:var(--hov);color:inherit}.pn a.nx{text-align:right;grid-column:2}.pn small{display:block;font-size:13px;color:var(--dim);font-weight:400}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}.bar input{flex:1 1 220px;height:40px;border:1px solid var(--line);border-radius:8px;background:var(--side);padding:0 12px;font-size:16px}.bar button{min-height:40px;padding:0 14px;font-size:14px;font-weight:500;border:1px solid var(--line);border-radius:8px;background:var(--side);color:var(--dim);cursor:pointer}.bar button:hover{background:var(--hov)}.bar button[aria-pressed=true]{background:var(--acbg);color:var(--ac)}
+.row{border-top:1px solid var(--line);padding:18px 0}.row>a{text-decoration:none}.row>a:hover{text-decoration:underline}.row p{margin:2px 0 8px;font-size:14.5px;color:var(--dim)}.row .tag{float:right}.row table{margin:4px 0 0}.fields td:nth-child(1){width:27%}.fields td:nth-child(3){color:var(--dim);width:32%}.fields code{white-space:normal}
+aside{position:sticky;top:0;height:100vh;overflow:auto;padding:48px 24px 24px 0;font-size:14px;line-height:20px;scrollbar-width:none}aside b{display:flex;gap:8px;align-items:center;font-weight:400;color:var(--dim);margin-bottom:12px}.tl a{display:block;color:var(--dim);font-weight:400;text-decoration:none;padding:6px 0 6px 14px;border-left:1px solid var(--line)}.tl a.h3{padding-left:26px}.tl a:hover{color:var(--ink)}.tl a.on{color:var(--ac);border-left-color:var(--ac)}
+#pal{position:fixed;inset:0;z-index:20;background:#0005;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:14vh 16px 16px}#pal>div{max-width:640px;max-height:66vh;margin:auto;background:var(--bg);border:1px solid var(--line);border-radius:14px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 24px 60px #0006}
+#pal label{display:flex;align-items:center;gap:11px;padding:0 14px;border-bottom:1px solid var(--line);color:var(--dim)}#pal label svg{width:19px;height:19px}#q{flex:1;height:54px;border:0;background:none;outline:0;font-size:17px;color:var(--ink)}#q::-webkit-search-cancel-button{display:none}#shut{font:11px 'JetBrains Mono',monospace;border:1px solid var(--line);background:none;border-radius:6px;min-height:28px;padding:0 8px;cursor:pointer}
+#pal label,#kind{flex:none}#kind{display:flex;gap:6px;padding:9px 12px;border-bottom:1px solid var(--line);overflow-x:auto}#kind button{flex:none;min-height:30px;padding:0 11px;font-size:13px;line-height:20px;border:1px solid var(--line);border-radius:8px;background:none;cursor:pointer;color:var(--dim)}#kind button[aria-pressed=true]{background:var(--acbg);color:var(--ac)}
+#hits{flex:1 1 auto;min-height:0;overflow:auto;padding:6px;overscroll-behavior:contain}#hits h3{font-size:12.5px;color:var(--dim);font-weight:400;margin:8px 10px 4px}#hits a{display:block;padding:9px 10px;border-radius:8px;text-decoration:none;font-size:14px;line-height:20px;font-weight:400}#hits a.on{background:var(--hov)}#hits b{font-weight:500}#hits .tag{float:right;margin-left:10px;font-size:12px;padding:0 7px}#hits small{display:block;color:var(--dim);font-size:13px}#hits small+small{margin-top:2px}#hits p{padding:16px 12px;margin:0;color:var(--dim);font-size:14px}#hits mark{background:none;color:var(--ac);text-decoration:underline;text-underline-offset:3px}
+.flash{animation:fl 2.2s}@keyframes fl{0%,60%{background:var(--acbg)}}
+[hidden]{display:none!important}
+@media(max-width:1180px){.wrap{grid-template-columns:minmax(0,1fr)}aside{display:none}#mt{display:block;position:sticky;top:0;z-index:3;margin-left:268px;background:var(--bg);border-bottom:1px solid var(--line);font-size:14px}.slim #mt{margin-left:0;padding-left:46px}#mt summary{list-style:none;display:flex;align-items:center;gap:8px;padding:9px 34px;color:var(--dim);cursor:pointer}#mt summary::-webkit-details-marker{display:none}#mt summary .e{margin-left:auto}#mt[open] summary .e{transform:rotate(90deg)}#mt .tl{padding:4px 34px 14px;max-height:55vh;overflow:auto}html{scroll-padding-top:64px}}
+@media(max-width:800px){header{position:sticky;top:0;z-index:5;height:55px;display:flex;align-items:center;gap:2px;padding:0 10px 0 16px;background:var(--bg);border-bottom:1px solid var(--line)}header>a{font-size:15px;font-weight:500;text-decoration:none;display:flex;align-items:center;gap:9px;margin-right:auto}header>a svg{width:22px;height:22px}.ib{width:42px;height:42px}header .ib svg{width:20px;height:20px}
+#expand,.slim #expand,#fold{display:none}#side,.slim #side{width:min(320px,86vw);inset:0 0 0 auto;border:0;border-left:1px solid var(--line);transform:translateX(100%);visibility:hidden}.drawer #side{transform:none;visibility:visible}.drawer #shade{display:block;position:fixed;inset:0;z-index:5;background:#0007}nav a,nav summary{padding-block:11px}nav details a{padding-block:10px}
+.wrap,.slim .wrap{margin-left:0}#mt,.slim #mt{margin-left:0;padding:0;top:55px}#mt summary{padding-inline:16px}#mt .tl{padding-inline:16px}html{scroll-padding-top:116px}main{padding:26px 16px 64px}
+#open span{display:none}#pal{padding:0;bottom:auto;height:100dvh}#pal>div{max-width:none;max-height:none;height:100%;border:0;border-radius:0}}
+@media(min-width:801px){#shutside{display:none}}
+@media(max-width:600px){.go{grid-template-columns:1fr}.fields thead{display:none}.fields tr{display:block;border-bottom:1px solid var(--line);padding:9px 12px}.fields tr:last-child{border:0}.fields td,.fields td+td{display:block;width:auto!important;border:0;padding:1px 0}.fields tr.in{padding-left:28px}.fields tr.in td{padding-left:0!important}}
+</style>
+<header><a href="#introduction"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="4" fill="var(--ac)"/><path d="M6 10h9m-3-3 3 3-3 3" stroke="var(--bg)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 16H9" stroke="var(--bg)" stroke-width="2" stroke-linecap="round" opacity=".55"/></svg>PacketSK</a><button class="ib" id="open2" type="button" aria-label="Search"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button><a class="ib" style="margin:0" href="https://discord.gg/4RdjF48vZM" target="_blank" rel="noopener" aria-label="Discord"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H11l-5 4v-4H4z"/><path d="M8.500 10.500h.01M12 10.500h.01M15.500 10.500h.01"/></svg></a><button class="ib" id="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="side"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/></svg></button></header>
+<details id="mt" hidden><summary><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h13"/></svg><span id="mtn">On this page</span><svg class="i e" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><div class="tl"></div></details>
+<button class="ib" id="expand" type="button" aria-label="Show sidebar"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/></svg></button><div id="shade"></div>
+<div id="side"><div class="top"><div class="brand"><a href="#introduction"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="4" fill="var(--ac)"/><path d="M6 10h9m-3-3 3 3-3 3" stroke="var(--bg)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 16H9" stroke="var(--bg)" stroke-width="2" stroke-linecap="round" opacity=".55"/></svg>PacketSK</a><button class="ib" id="fold" type="button" aria-label="Collapse sidebar"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/></svg></button><button class="ib" id="shutside" type="button" aria-label="Close menu"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+<button class="bx" id="open" type="button" aria-haspopup="dialog"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg> Search<span><kbd>Ctrl</kbd><kbd>K</kbd></span></button>
+<div class="bx ver"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.500v9L12 21l-8-4.500v-9z"/><path d="M4 7.500l8 4.500 8-4.500M12 12v9"/></svg><select id="ver" aria-label="PacketSK version"><option>v0.1.3</option></select><svg class="i e" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 9 4-4 4 4M8 15l4 4 4-4"/></svg></div>
+<a class="bx" href="https://discord.gg/4RdjF48vZM" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H11l-5 4v-4H4z"/><path d="M8.500 10.500h.01M12 10.500h.01M15.500 10.500h.01"/></svg> Discord <svg class="i e" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 17 7M9 7h8v8"/></svg></a></div>
+<nav id="nav" aria-label="Pages"></nav>
+<div class="foot"><a href="https://github.com/nathan-dev07/PacketSK" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg> GitHub</a><button id="theme" type="button" aria-label="Switch between dark and light mode"><span class="sun"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.400 1.400M17.600 17.600 19 19M5 19l1.400-1.400M17.600 6.400 19 5"/></svg></span><span class="moon"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4 8.500 8.500 0 1 0 20 14.500z"/></svg></span></button></div></div>
+<div id="pal" role="dialog" aria-modal="true" aria-label="Search" hidden><div><label><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Search packets, fields and guides" aria-label="Search" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="hits"><button id="shut" type="button" aria-label="Close search">ESC</button></label>
+<div id="kind"><button type="button" data-k="" aria-pressed="true">All</button><button type="button" data-k="send" aria-pressed="false">Send</button><button type="button" data-k="receive" aria-pressed="false">Receive</button><button type="button" data-k="docs" aria-pressed="false">Guide and syntax</button></div><div id="hits" role="listbox"></div></div></div>
+<div class="wrap"><main id="main">
+
+<section data-page="introduction" data-group="Start here" data-title="Introduction">
+<h1>Control packets with Skript</h1>
+<p class="lead">PacketSK is an addon for Skript. Your scripts can read, change, stop and send the messages that travel between a Minecraft server and its players.</p>
+<div class="dia"><svg viewBox="0 0 700 132" role="img" aria-label="The server sends level 5. Your script sets it to 100. The client shows level 100"><g transform="translate(6 8) scale(1)"><rect class="b2" x="0" y="0" width="92" height="24" rx="4"/><circle cx="13" cy="12" r="3.6" fill="var(--str)"/><circle cx="25" cy="12" r="3.6" fill="var(--out)"/><path d="M50 8.5h32M50 15.5h32" class="ln"/><rect class="b2" x="0" y="28" width="92" height="24" rx="4"/><circle cx="13" cy="40" r="3.6" fill="var(--str)"/><circle cx="25" cy="40" r="3.6" fill="var(--out)"/><path d="M50 36.5h32M50 43.5h32" class="ln"/><rect class="b2" x="0" y="56" width="92" height="24" rx="4"/><circle cx="13" cy="68" r="3.6" fill="var(--str)"/><circle cx="25" cy="68" r="3.6" fill="var(--out)"/><path d="M50 64.5h32M50 71.5h32" class="ln"/></g><text x="52" y="110" text-anchor="middle">Server</text><text class="d" x="52" y="129" text-anchor="middle">level is 5</text><path class="o" d="M108 48H212m-9 -7 9 7 -9 7"/><text class="m" x="160" y="36" text-anchor="middle">level: 5</text><rect class="b" x="218" y="4" width="264" height="92" rx="8"/><path d="M218 29h264" stroke="var(--line)" stroke-width="1.5"/><circle cx="232" cy="17" r="3.5" fill="var(--dim)"/><circle cx="244" cy="17" r="3.5" fill="var(--dim)"/><text class="d" x="350.0" y="21.5" text-anchor="middle">your script</text><text class="m" x="230" y="54"><tspan class="tk">on packet send</tspan> set experience:</text><text class="m" x="230" y="78"><tspan dx="14" class="tk">set</tspan> <tspan class="tf">packet field</tspan> level <tspan class="tk">to</tspan> <tspan class="tn">100</tspan></text><path class="o" d="M488 48H570m-9 -7 9 7 -9 7"/><text class="m" x="528" y="36" text-anchor="middle">level: 100</text><g transform="translate(576 8) scale(1)"><rect class="b2" x="14" y="0" width="92" height="64" rx="6"/><rect x="20" y="6" width="80" height="52" rx="2" class="scr"/><path class="b2" d="M4 68h112l4 9a3 3 0 0 1-3 4H3a3 3 0 0 1-3-4z"/><path class="ln" d="M48 73h24"/><rect x="20" y="6" width="80" height="52" rx="2" fill="#15181c"/><text x="60" y="29" text-anchor="middle" style="font:700 17px JetBrains Mono,monospace;fill:#8fe05a">100</text><rect x="25" y="33" width="70" height="11" rx="1.5" fill="#1d3312"/><rect x="27.0" y="35" width="5.7" height="7" fill="#8fe05a"/><rect x="33.7" y="35" width="5.7" height="7" fill="#8fe05a"/><rect x="40.4" y="35" width="5.7" height="7" fill="#8fe05a"/><rect x="47.1" y="35" width="5.7" height="7" fill="#8fe05a"/><rect x="53.8" y="35" width="5.7" height="7" fill="#8fe05a"/><rect x="60.5" y="35" width="5.7" height="7" fill="#8fe05a"/><rect x="67.2" y="35" width="5.7" height="7" fill="#8fe05a"/><rect x="73.9" y="35" width="5.7" height="7" fill="#8fe05a"/><rect x="80.6" y="35" width="5.7" height="7" fill="#8fe05a"/><rect x="87.3" y="35" width="5.7" height="7" fill="#8fe05a"/></g><text x="636" y="110" text-anchor="middle">Client</text><text class="d" x="636" y="129" text-anchor="middle">shows level 100</text></svg></div>
+<p>This is the whole script for that example:</p>
+<div class="code"><div class="cap"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><span>script.sk</span><button class="ib" type="button" aria-label="Copy code"><svg class="i cp" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg><svg class="i ok2" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button></div><pre tabindex="0">on packet send set experience:
+	set packet field level to 100</pre></div>
+<p>The player is still level 5 on the server. Only what they <em>see</em> has changed. That is what makes packets useful: you can show something to one player without changing the world.</p>
+<h2>What people use it for</h2>
+<ul><li>Fake levels, items, blocks and equipment</li><li>Making one player see another one glow</li><li>Prefixes in front of names</li><li>Finding out which keys a player is pressing</li><li>Hiding things the server would normally show</li></ul>
+<h2>Where to go next</h2>
+<div class="go"><a href="#what-are-packets"><i><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></i>What are packets?<span>Start here if the word is new to you.</span></a><a href="#install"><i><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M4 20h16"/></svg></i>Install<span>Three files and a restart.</span></a><a href="#all-packets"><i><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg></i>All packets and fields<span>Every packet, with what each field means.</span></a><a href="https://discord.gg/4RdjF48vZM" target="_blank" rel="noopener"><i><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H11l-5 4v-4H4z"/><path d="M8.500 10.500h.01M12 10.500h.01M15.500 10.500h.01"/></svg></i>Get help on Discord<span>Ask questions, report bugs and suggest things.</span></a></div>
+</section>
+
+<section data-page="what-are-packets" data-group="Start here" data-title="What are packets?">
+<h1>What are packets?</h1>
+<p class="lead">A packet is a small message. The server and the player's game send them to each other all the time.</p>
+<p>The player's game does not know what happens on the server, and the server does not know which keys the player presses. They have to tell each other. Each message is one packet.</p><p>The player's game is also called the <strong>client</strong>.</p>
+<h2>Two directions</h2>
+<div class="dia"><svg viewBox="0 0 700 120" role="img" aria-label="The server sends update health to the client. The client sends held item change to the server"><g transform="translate(6 8) scale(1)"><rect class="b2" x="0" y="0" width="92" height="24" rx="4"/><circle cx="13" cy="12" r="3.6" fill="var(--str)"/><circle cx="25" cy="12" r="3.6" fill="var(--out)"/><path d="M50 8.5h32M50 15.5h32" class="ln"/><rect class="b2" x="0" y="28" width="92" height="24" rx="4"/><circle cx="13" cy="40" r="3.6" fill="var(--str)"/><circle cx="25" cy="40" r="3.6" fill="var(--out)"/><path d="M50 36.5h32M50 43.5h32" class="ln"/><rect class="b2" x="0" y="56" width="92" height="24" rx="4"/><circle cx="13" cy="68" r="3.6" fill="var(--str)"/><circle cx="25" cy="68" r="3.6" fill="var(--out)"/><path d="M50 64.5h32M50 71.5h32" class="ln"/></g><text x="52" y="110" text-anchor="middle">Server</text><g transform="translate(576 8) scale(1)"><rect class="b2" x="14" y="0" width="92" height="64" rx="6"/><rect x="20" y="6" width="80" height="52" rx="2" class="scr"/><path class="b2" d="M4 68h112l4 9a3 3 0 0 1-3 4H3a3 3 0 0 1-3-4z"/><path class="ln" d="M48 73h24"/></g><text x="636" y="110" text-anchor="middle">Client</text><text class="d" x="340" y="16" text-anchor="middle">"You have 14 health now"</text><path class="o" d="M110 38H568m-9 -7 9 7 -9 7"/><rect class="po" x="276.65" y="23.0" width="126.7" height="30" rx="6"/><text class="m" x="340" y="42.5" text-anchor="middle">update health</text><path class="r" d="M568 82H110m9 -7 -9 7 9 7"/><rect class="pi" x="264.8" y="67.0" width="150.4" height="30" rx="6"/><text class="m" x="340" y="86.5" text-anchor="middle">held item change</text><text class="d" x="340" y="115" text-anchor="middle">"I switched to slot 3"</text></svg></div>
+<p>PacketSK always takes the server's point of view:</p>
+<ul><li><span class="tag">send</span> The server sends it to the player.</li><li><span class="tag in">receive</span> The server receives it from the player.</li></ul>
+<h2>What is inside a packet</h2>
+<p>Every packet has a <strong>type</strong>, which says what the message is about, and <strong>fields</strong>, which hold the details. A field is a name with a value.</p>
+<div class="dia"><svg viewBox="0 0 700 166" role="img" aria-label="A packet of type update health with the fields health 14, food 18 and food saturation 5"><rect class="b" x="130" y="2" width="400" height="162" rx="10"/><path d="M130 42V12a10 10 0 0 1 10-10h380a10 10 0 0 1 10 10v30z" class="po"/><text class="m" x="330" y="27" text-anchor="middle">update health</text><text x="4" y="27">Packet type</text><path class="o" d="M88 22H124m-9 -7 9 7 -9 7"/><text class="m" x="148" y="67">health</text><text class="m tn" x="512" y="67" text-anchor="end">14</text><text class="d" x="546" y="67">14 health is 7 hearts</text><text class="m" x="148" y="107">food</text><text class="m tn" x="512" y="107" text-anchor="end">18</text><text class="d" x="546" y="107">the hunger bar</text><path d="M130 82h400" stroke="var(--line)" stroke-width="1.5"/><text class="m" x="148" y="147">food saturation</text><text class="m tn" x="512" y="147" text-anchor="end">5</text><text class="d" x="546" y="147">hidden extra food</text><path d="M130 122h400" stroke="var(--line)" stroke-width="1.5"/><text x="4" y="107">Fields</text><path class="o" d="M52 102h30M124 62H82v80h42M82 102h42"/></svg></div>
+<h2>What your script can do</h2>
+<p>PacketSK stops at every packet you ask for and runs your script before the packet moves on.</p>
+<div class="dia"><svg viewBox="0 0 700 210" role="img" aria-label="A packet from the server reaches your script. Read it or change it and it reaches the client. Cancel it and it never arrives"><g transform="translate(6 42) scale(1)"><rect class="b2" x="0" y="0" width="92" height="24" rx="4"/><circle cx="13" cy="12" r="3.6" fill="var(--str)"/><circle cx="25" cy="12" r="3.6" fill="var(--out)"/><path d="M50 8.5h32M50 15.5h32" class="ln"/><rect class="b2" x="0" y="28" width="92" height="24" rx="4"/><circle cx="13" cy="40" r="3.6" fill="var(--str)"/><circle cx="25" cy="40" r="3.6" fill="var(--out)"/><path d="M50 36.5h32M50 43.5h32" class="ln"/><rect class="b2" x="0" y="56" width="92" height="24" rx="4"/><circle cx="13" cy="68" r="3.6" fill="var(--str)"/><circle cx="25" cy="68" r="3.6" fill="var(--out)"/><path d="M50 64.5h32M50 71.5h32" class="ln"/></g><text x="52" y="144" text-anchor="middle">Server</text><path class="o" d="M108 82H158m-9 -7 9 7 -9 7"/><rect class="b" x="164" y="44" width="118" height="76" rx="8"/><path d="M164 69h118" stroke="var(--line)" stroke-width="1.5"/><text class="d" x="223.0" y="61.5" text-anchor="middle">your script</text><text x="223" y="98" text-anchor="middle">runs here</text><path class="o" d="M282 68c32 0 14-37 46-37m-9-7 9 7-9 7M282 82c24 0 22 13 46 13m-9-7 9 7-9 7"/><path class="r" d="M282 98c32 0 14 62 46 62m-9-7 9 7-9 7"/><text x="338" y="28">Read it</text><text class="d" x="338" y="46">arrives as it was</text><path class="o" d="M494 32H606m-9 -7 9 7 -9 7"/><g transform="translate(614 5) scale(0.7)"><rect class="b2" x="14" y="0" width="92" height="64" rx="6"/><rect x="20" y="6" width="80" height="52" rx="2" class="scr"/><path class="b2" d="M4 68h112l4 9a3 3 0 0 1-3 4H3a3 3 0 0 1-3-4z"/><path class="ln" d="M48 73h24"/></g><text x="338" y="92">Change a field</text><text class="d" x="338" y="110">arrives with your value</text><path class="o" d="M494 96H606m-9 -7 9 7 -9 7"/><g transform="translate(614 69) scale(0.7)"><rect class="b2" x="14" y="0" width="92" height="64" rx="6"/><rect x="20" y="6" width="80" height="52" rx="2" class="scr"/><path class="b2" d="M4 68h112l4 9a3 3 0 0 1-3 4H3a3 3 0 0 1-3-4z"/><path class="ln" d="M48 73h24"/></g><text x="338" y="156">Cancel it</text><text class="d" x="338" y="174">never arrives</text><path class="r" d="M494 160h46"/><path class="r" stroke-linecap="round" d="M548 151l18 18m0-18-18 18"/><g opacity=".35"><g transform="translate(614 133) scale(0.7)"><rect class="b2" x="14" y="0" width="92" height="64" rx="6"/><rect x="20" y="6" width="80" height="52" rx="2" class="scr"/><path class="b2" d="M4 68h112l4 9a3 3 0 0 1-3 4H3a3 3 0 0 1-3-4z"/><path class="ln" d="M48 73h24"/></g></g><text x="656" y="207" text-anchor="middle">Client</text></svg></div>
+<p>You can also make a new packet yourself and send it whenever you like. The server did not ask for it, so only the player you send it to will notice.</p>
+<h2>What packets do not do</h2>
+<p>Changing a packet changes the message, not the world. If you show a player a diamond block, the server still thinks it is stone. When the player clicks it, the server may send the real block again.</p>
+</section>
+
+<section data-page="install" data-group="Start here" data-title="Install">
+<h1>Install</h1><p class="lead">You need three plugins in your server's <code>plugins</code> folder.</p>
+<table><thead><tr><th>What</th><th>Version</th></tr></thead><tbody id="needs"></tbody></table>
+<ol><li>Stop the server.</li><li>Put <a href="https://github.com/SkriptLang/Skript/releases">Skript</a>, <a href="https://github.com/retrooper/packetevents/releases">PacketEvents</a> and <a href="https://github.com/nathan-dev07/PacketSK/releases">PacketSK</a> into <code>plugins</code>.</li><li>Start the server.</li><li>Type <code>/packetsk list</code>. If you see a list of packets, everything works.</li></ol>
+<div class="note"><p>Always restart the server. Do not load PacketSK with a plugin manager while the server is running, because Skript only accepts addons during startup.</p></div>
+</section>
+
+<section data-page="first-script" data-group="Start here" data-title="Your first script">
+<h1>Your first script</h1><p class="lead">This script writes a line to the console every time the server tells a player their experience level.</p>
+
+<div class="code"><div class="cap"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><span>script.sk</span><button class="ib" type="button" aria-label="Copy code"><svg class="i cp" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg><svg class="i ok2" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button></div><pre tabindex="0">on packet send set experience:
+	send &quot;The server told %player% they are level %packet field level%&quot; to console</pre></div>
+<p>Load it, join the server and collect some experience.</p>
+<h2>Line by line</h2>
+<table><tbody><tr><td><code>on packet send</code></td><td>Run this when the server sends a packet to a player.</td></tr><tr><td><code>set experience</code></td><td>But only for this packet type.</td></tr><tr><td><code>packet field level</code></td><td>The value of the field called level.</td></tr><tr><td><code>player</code></td><td>The player the packet goes to, or comes from.</td></tr></tbody></table>
+<h2>Now change it</h2><p>This one always shows level 100, whatever your real level is.</p><div class="code"><div class="cap"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><span>script.sk</span><button class="ib" type="button" aria-label="Copy code"><svg class="i cp" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg><svg class="i ok2" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button></div><pre tabindex="0">on packet send set experience:
+	set packet field level to 100</pre></div>
+</section>
+
+<section data-page="listening" data-group="Guide" data-title="Listening for packets">
+<h1>Listening for packets</h1><p class="lead">A packet event starts with the direction, followed by the packet type.</p>
+<table><tbody><tr><td><code>on packet send ...</code></td><td>From the server to a player</td></tr><tr><td><code>on packet receive ...</code></td><td>From a player to the server</td></tr></tbody></table>
+<h2>Several types</h2><div class="code"><div class="cap"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><span>script.sk</span><button class="ib" type="button" aria-label="Copy code"><svg class="i cp" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg><svg class="i ok2" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button></div><pre tabindex="0">on packet send camera, teams or boss bar:
+	send &quot;Got one of three types: %packet-type%&quot; to console</pre></div>
+<h2>Every packet</h2><p>Use <code>all</code> to get every packet, and check <code>packet-type</code> inside.</p><div class="code"><div class="cap"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><span>script.sk</span><button class="ib" type="button" aria-label="Copy code"><svg class="i cp" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg><svg class="i ok2" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button></div><pre tabindex="0">on packet send all:
+	if packet-type = update health:
+		send &quot;Health was sent to %player%&quot; to console</pre></div>
+<div class="note"><p>A server sends thousands of packets. Name the types in the event line when you can, because your script then only runs for those.</p></div>
+<h2>Both directions</h2><p><code>on packet all</code> listens in both directions. <code>packet-direction</code> is "send" or "receive".</p><div class="code"><div class="cap"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><span>script.sk</span><button class="ib" type="button" aria-label="Copy code"><svg class="i cp" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg><svg class="i ok2" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button></div><pre tabindex="0">on packet all:
+	if packet-type is held item change:
+		send &quot;%packet-direction%: %packet-type%&quot; to console</pre></div>
+</section>
+
+<section data-page="fields" data-group="Guide" data-title="Reading and changing fields">
+<h1>Reading and changing fields</h1><p class="lead">Write <code>packet field</code> and the name of the field.</p>
+<h2>Read a field</h2><div class="code"><div class="cap"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><span>script.sk</span><button class="ib" type="button" aria-label="Copy code"><svg class="i cp" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg><svg class="i ok2" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button></div><pre tabindex="0">on packet receive held item change:
+	set {_slot} to packet field slot
+	send &quot;%player% switched to slot %{_slot}%&quot; to console</pre></div>
+<h2>Change a field</h2><p>The player gets the packet with your value.</p><div class="code"><div class="cap"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><span>script.sk</span><button class="ib" type="button" aria-label="Copy code"><svg class="i cp" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg><svg class="i ok2" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button></div><pre tabindex="0">on packet send set experience:
+	set packet field level to 99
+	set packet field experience bar to 1</pre></div>
+<p>Numbers can also be added to or removed from.</p><div class="code"><div class="cap"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><span>script.sk</span><button class="ib" type="button" aria-label="Copy code"><svg class="i cp" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg><svg class="i ok2" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button></div><pre tabindex="0">on packet send update health:
+	add 2 to packet field food</pre></div>
+<h2>Find out what a packet contains</h2><p>Open the packet's page here, or type <code>/packetsk fields player digging</code> on your server. To see real values, print all fields:</p><div class="code"><div class="cap"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><span>script.sk</span><button class="ib" type="button" aria-label="Copy code"><svg class="i cp" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg><svg class="i ok2" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button></div><pre tabindex="0">on packet receive player digging:
+	send &quot;%packet fields%&quot; to console</pre></div>
+<h2>Values with fixed choices</h2><p>Some fields only accept certain words, such as <code>main hand</code> or <code>off hand</code>. When you set or compare them, write them as text: <code>set packet field hand to "off hand"</code>.</p>
+</section>
+
+<section data-page="cancelling" data-group="Guide" data-title="Stopping a packet">
+<h1>Stopping a packet</h1><p class="lead"><code>cancel event</code> stops the packet. The other side never gets it.</p><div class="code"><div class="cap"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><span>script.sk</span><button class="ib" type="button" aria-label="Copy code"><svg class="i cp" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg><svg class="i ok2" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button></div><pre tabindex="0">on packet receive chat command:
+	if packet field command is &quot;secret&quot;:
+		cancel event
+		send &quot;That command does not exist.&quot; to player</pre></div>
+<div class="note"><p>Cancelling a packet the server sends only hides something. The server does not know that the player never saw it. Stopping packets the game depends on, such as keep alive or chunk data, can disconnect players or leave holes in their world.</p></div>
+</section>
+
+<section data-page="sending" data-group="Guide" data-title="Creating and sending">
+<h1>Creating and sending</h1><p class="lead">Make a packet, fill in its fields, then send it.</p><div class="code"><div class="cap"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><span>script.sk</span><button class="ib" type="button" aria-label="Copy code"><svg class="i cp" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg><svg class="i ok2" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button></div><pre tabindex="0">command /totem:
+	trigger:
+		set {_packet} to a new entity status packet:
+			entity id: protocol id of player
+			status: 35
+		send packet {_packet} to player</pre></div>
+<p>Type <code>/totem</code> and you see the totem animation. No totem needed.</p>
+<h2>Fill it in later</h2><p>You can also create an empty packet and set the fields one by one. Add <code>of {_packet}</code> to say which packet you mean.</p><div class="code"><div class="cap"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><span>script.sk</span><button class="ib" type="button" aria-label="Copy code"><svg class="i cp" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg><svg class="i ok2" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button></div><pre tabindex="0">command /fakehealth &lt;number&gt;:
+	trigger:
+		set {_packet} to a new update health packet
+		set packet field health of {_packet} to arg-1
+		set packet field food of {_packet} to 20
+		send packet {_packet} to player</pre></div>
+<p>Numbers you leave out are 0. If something important is missing, the console tells you which field it is.</p>
+<h2>Pretend a player sent something</h2>
+<div class="dia"><svg viewBox="0 0 700 106" role="img" aria-label="Send packet goes from your script to the client. Receive packet goes from your script to the server as if the client had sent it"><g transform="translate(6 2) scale(1)"><rect class="b2" x="0" y="0" width="92" height="24" rx="4"/><circle cx="13" cy="12" r="3.6" fill="var(--str)"/><circle cx="25" cy="12" r="3.6" fill="var(--out)"/><path d="M50 8.5h32M50 15.5h32" class="ln"/><rect class="b2" x="0" y="28" width="92" height="24" rx="4"/><circle cx="13" cy="40" r="3.6" fill="var(--str)"/><circle cx="25" cy="40" r="3.6" fill="var(--out)"/><path d="M50 36.5h32M50 43.5h32" class="ln"/><rect class="b2" x="0" y="56" width="92" height="24" rx="4"/><circle cx="13" cy="68" r="3.6" fill="var(--str)"/><circle cx="25" cy="68" r="3.6" fill="var(--out)"/><path d="M50 64.5h32M50 71.5h32" class="ln"/></g><text x="52" y="104" text-anchor="middle">Server</text><g transform="translate(576 2) scale(1)"><rect class="b2" x="14" y="0" width="92" height="64" rx="6"/><rect x="20" y="6" width="80" height="52" rx="2" class="scr"/><path class="b2" d="M4 68h112l4 9a3 3 0 0 1-3 4H3a3 3 0 0 1-3-4z"/><path class="ln" d="M48 73h24"/></g><text x="636" y="104" text-anchor="middle">Client</text><rect class="b" x="262" y="6" width="156" height="76" rx="8"/><path d="M262 31h156" stroke="var(--line)" stroke-width="1.5"/><circle cx="276" cy="19" r="3.5" fill="var(--dim)"/><circle cx="288" cy="19" r="3.5" fill="var(--dim)"/><text class="d" x="340.0" y="23.5" text-anchor="middle">your script</text><text x="340" y="60" text-anchor="middle">makes a packet</text><path class="o" d="M424 46H568m-9 -7 9 7 -9 7"/><text class="m" x="496" y="34" text-anchor="middle">send packet</text><path class="r" d="M256 46H110m9 -7 -9 7 9 7"/><text class="m" x="183" y="34" text-anchor="middle">receive packet</text></svg></div>
+<p><code>receive packet ... from player</code> makes the server believe that the player sent it. Here the server thinks the player switched to the first hotbar slot:</p><div class="code"><div class="cap"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><span>script.sk</span><button class="ib" type="button" aria-label="Copy code"><svg class="i cp" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg><svg class="i ok2" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button></div><pre tabindex="0">command /hotbar:
+	trigger:
+		set {_packet} to a new serverbound held item change packet:
+			slot: 0
+		receive packet {_packet} from player</pre></div>
+<h2>Do not trigger yourself</h2><p>Your own packets call packet events too. If you send a packet from the event for the same type, your script would run forever. Add <code>silently</code> to skip packet events.</p><div class="code"><div class="cap"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><span>script.sk</span><button class="ib" type="button" aria-label="Copy code"><svg class="i cp" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg><svg class="i ok2" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button></div><pre tabindex="0">on packet send action bar:
+	set {_packet} to a new action bar packet:
+		action bar text: &quot;Only my text&quot;
+	cancel event
+	send packet {_packet} silently to player</pre></div>
+<h2>Two packets with the same name</h2><p>A few names exist in both directions, such as held item change. In an event the direction is clear. When you create one, put <code>clientbound</code> (to the player) or <code>serverbound</code> (from the player) in front.</p>
+</section>
+
+<section data-page="parts" data-group="Guide" data-title="Packet parts">
+<h1>Packet parts</h1><p class="lead">Some fields hold something that has fields of its own. PacketSK calls that a packet part.</p>
+<div class="dia"><svg viewBox="0 0 700 144" role="img" aria-label="The packet entity equipment has an entity id and a list called equipment with two parts, each with a slot and an item"><rect class="b" x="2" y="2" width="290" height="140" rx="10"/><path d="M2 42V12A10 10 0 0 1 12 2h270a10 10 0 0 1 10 10v30z" class="po"/><text class="m" x="147" y="27" text-anchor="middle">entity equipment</text><path d="M2 92h290" stroke="var(--line)" stroke-width="1.5"/><text class="m" x="18" y="72">entity id</text><text class="m tn" x="276" y="72" text-anchor="end">42</text><text class="m" x="18" y="122">equipment</text><text class="d" x="276" y="122" text-anchor="end">2 parts</text><path class="o" d="M292 117c46 0 30-82 74-82m-9-7 9 7-9 7M292 117c30 0 40-8 74-8m-9-7 9 7-9 7"/><rect class="po" x="372" y="2" width="326" height="66" rx="8"/><path d="M372 35h326" stroke="var(--out)" opacity=".35"/><text class="m" x="388" y="24">slot</text><text class="m" x="682" y="24" text-anchor="end">helmet</text><text class="m" x="388" y="57">item</text><text class="m" x="682" y="57" text-anchor="end">diamond helmet</text><rect class="po" x="372" y="76" width="326" height="66" rx="8"/><path d="M372 109h326" stroke="var(--out)" opacity=".35"/><text class="m" x="388" y="98">slot</text><text class="m" x="682" y="98" text-anchor="end">main hand</text><text class="m" x="388" y="131">item</text><text class="m" x="682" y="131" text-anchor="end">stone</text></svg></div>
+<h2>A single part</h2><p>Put the names together. The field <code>prefix</code> inside <code>team info</code> is:</p><div class="code"><div class="cap"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><span>script.sk</span><button class="ib" type="button" aria-label="Copy code"><svg class="i cp" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg><svg class="i ok2" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button></div><pre tabindex="0">on packet send teams:
+	set packet field team info prefix to &quot;[VIP] &quot;</pre></div>
+<h2>A list of parts</h2><p>Loop the list and read the fields <code>of loop-value</code>.</p><div class="code"><div class="cap"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><span>script.sk</span><button class="ib" type="button" aria-label="Copy code"><svg class="i cp" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg><svg class="i ok2" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button></div><pre tabindex="0">on packet send entity equipment:
+	loop packet field equipment:
+		send &quot;%packet field slot of loop-value%: %packet field item of loop-value%&quot; to console</pre></div>
+<h2>Make a part</h2><p>Write <code>packet part</code> at the end instead of <code>packet</code>.</p><div class="code"><div class="cap"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><span>script.sk</span><button class="ib" type="button" aria-label="Copy code"><svg class="i cp" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg><svg class="i ok2" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button></div><pre tabindex="0">command /helmet:
+	trigger:
+		set {_helmet} to a new equipment packet part:
+			slot: helmet
+			item: diamond helmet
+		set {_packet} to a new entity equipment packet:
+			entity id: protocol id of player
+			equipment: {_helmet}
+		send packet {_packet} to player</pre></div>
+<div class="note"><p>Your own equipment does not change on your screen with this example, because the game shows your real helmet to yourself. Use the id of another player or mob to see it.</p></div>
+</section>
+
+<section data-page="sign-gui" data-group="Guide" data-title="Sign GUI">
+<h1>Sign GUI</h1><p class="lead">Open a sign editor and read what the player types. No real sign needed.</p><div class="code"><div class="cap"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><span>script.sk</span><button class="ib" type="button" aria-label="Copy code"><svg class="i cp" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg><svg class="i ok2" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button></div><pre tabindex="0">command /signgui:
+	executable by: players
+	trigger:
+		# the game only opens the editor if there is a sign within reach
+		set {signgui::%uuid of player%} to block 2 below player
+		set {_sign} to a new block change packet:
+			block position: {signgui::%uuid of player%}
+			block state: oak sign
+		send packet {_sign} to player
+		set {_editor} to a new open sign editor packet:
+			position: {signgui::%uuid of player%}
+			front text: true
+		send packet {_editor} to player
+
+on packet receive update sign:
+	if {signgui::%uuid of player%} is set:
+		cancel event
+		set {_lines::*} to packet field text lines
+		wait 1 tick
+		set {_block} to {signgui::%uuid of player%}
+		delete {signgui::%uuid of player%}
+		set {_real} to a new block change packet:
+			block position: {_block}
+			block state: block data of {_block}
+		send packet {_real} to player
+		send &quot;&amp;aLine 1: &amp;f%{_lines::1}%&quot; to player
+		send &quot;&amp;aLine 2: &amp;f%{_lines::2}%&quot; to player
+		send &quot;&amp;aLine 3: &amp;f%{_lines::3}%&quot; to player
+		send &quot;&amp;aLine 4: &amp;f%{_lines::4}%&quot; to player
+		send &quot;[signgui] %player% wrote: %{_lines::*}%&quot; to console
+
+on quit:
+	delete {signgui::%uuid of player%}</pre></div>
+<h2>How it works</h2>
+<ol><li><a href="#send-block-change">block change</a> shows the player a fake sign. The game only opens the editor if there is a sign within reach.</li><li><a href="#send-open-sign-editor">open sign editor</a> opens it.</li><li><a href="#receive-update-sign">update sign</a> arrives when the player is done. It is cancelled, because the server has no sign there.</li><li>Another block change shows the real block again.</li></ol>
+<div class="note"><p>The editor always starts empty. To ask a question, send a message before you open it.</p></div>
+</section>
+
+<section data-page="waiting" data-group="Guide" data-title="Waiting and the world">
+<h1>Waiting and the world</h1><p class="lead">Packets do not wait for your server's main work, so there are two rules.</p>
+<div class="dia"><svg viewBox="0 0 700 74" role="img" aria-label="Before the wait you can change or cancel the packet. After it you can use blocks and entities, but the packet is already delivered"><rect class="po" x="2" y="2" width="292" height="46" rx="8"/><text x="148" y="30" text-anchor="middle">Change or cancel the packet</text><path class="o" d="M296 25H322m-9 -7 9 7 -9 7"/><rect class="b" x="326.0" y="2.0" width="124" height="46" rx="6"/><text class="m" x="388" y="29.5" text-anchor="middle">wait 1 tick</text><path class="o" d="M452 25H478m-9 -7 9 7 -9 7"/><rect class="pi" x="482" y="2" width="216" height="46" rx="8"/><text x="590" y="30" text-anchor="middle">Use blocks and entities</text><text class="d" x="148" y="70" text-anchor="middle">the packet is still here</text><text class="d" x="590" y="70" text-anchor="middle">the packet has been delivered</text></svg></div>
+<h2>Rule 1: wait before you touch the world</h2><p>Write <code>wait 1 tick</code> before you use blocks, entities or inventories.</p><div class="code"><div class="cap"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><span>script.sk</span><button class="ib" type="button" aria-label="Copy code"><svg class="i cp" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg><svg class="i ok2" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button></div><pre tabindex="0">on packet receive attack:
+	set {_id} to packet field entity id
+	wait 1 tick
+	set {_target} to entity with protocol id {_id}
+	send &quot;%player% hit %{_target}%&quot; to console</pre></div>
+<h2>Rule 2: change the packet before you wait</h2><p>After a wait the packet is gone. Reading it is fine, but changing it is an error, and Skript tells you so when you reload:</p><div class="code"><div class="cap"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><span>script.sk</span><button class="ib" type="button" aria-label="Copy code"><svg class="i cp" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg><svg class="i ok2" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button></div><pre tabindex="0">on packet send update health:
+	wait 1 tick
+	set packet field health to 1</pre></div>
+<div class="note"><p>This one is wrong on purpose. The message is: "This packet has already been delivered, because the trigger waited before this line. Change it before the 'wait'".</p></div>
+</section>
+
+<section data-page="problems" data-group="Guide" data-title="When something goes wrong">
+<h1>When something goes wrong</h1><p class="lead">The most common problems. If yours is not here, ask on <a href="https://discord.gg/4RdjF48vZM" target="_blank" rel="noopener">Discord</a>.</p>
+<h3>There is no packet type called ...</h3><p>Look at the suggestion in the message, or search with <code>/packetsk list</code> and a word.</p>
+<h3>This packet is incomplete</h3><p>A field that has no default value is missing. The message names it.</p>
+<h3>My chat packet event does nothing for commands</h3><p>Commands are <a href="#receive-chat-command">chat command</a> packets. Commands that contain a message, such as /msg, are <a href="#receive-signed-chat-command">signed chat command</a>.</p>
+<h3>Players get kicked when I change their chat message</h3><p>Chat messages are signed. If the text changes, the signature no longer fits. Use Skript's normal <code>on chat</code> event to change chat.</p>
+<h3 id="fake-health">Fake health jumps back to the real one</h3><p>The server sends a player their own health in two packets, <a href="#send-update-health">update health</a> and <a href="#send-entity-metadata">entity metadata</a>. Change both. Entry 9 of the entity metadata is the health.</p><div class="code"><div class="cap"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><span>script.sk</span><button class="ib" type="button" aria-label="Copy code"><svg class="i cp" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg><svg class="i ok2" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button></div><pre tabindex="0">on packet send update health:
+	set packet field health to 1
+
+on packet send entity metadata:
+	if packet field entity id is protocol id of player:
+		loop packet field entity metadata:
+			if packet field index of loop-value is 9:
+				set packet field value of loop-value to 1</pre></div>
+<h3>My fake block or item disappears</h3><p>The server sent the real one again. Change the server's packet in an event instead of sending your own once.</p>
+<h3>My script stopped working on Minecraft 26.3</h3><p>Minecraft 26.3 changed how arm swings are sent. A player swinging their arm is now <a href="#receive-punch">punch</a>, and it no longer says which hand. Showing a swing to players is now <a href="#send-swing-animation">swing animation</a> instead of <a href="#send-entity-animation">entity animation</a>.</p>
+<h3>Players get kicked for "Invalid move player packet received"</h3><p>Since Minecraft 26.3, a player may only send one position per tick. If a script creates a second one with <code>receive packet</code>, the server kicks the player. Change the packet the player sends instead, with <code>on packet receive player position</code>.</p>
+<h3>Left clicks are missing from interact entity</h3><p>Since Minecraft 26.1, hitting an entity is the packet <a href="#receive-attack">attack</a>.</p>
+</section>
+
+<section data-page="syntax" data-group="Reference" data-title="All syntax"><h1>All syntax</h1><p class="lead">Everything PacketSK adds to Skript.</p><div id="syntax"></div></section>
+<section data-page="all-packets" data-group="Reference" data-title="All packets and fields"><h1>All packets and fields</h1><p class="lead" id="count"></p>
+<div class="bar"><input id="filter" type="search" placeholder="Filter by packet or field name" aria-label="Filter packets"><button type="button" data-d="" aria-pressed="true">All</button><button type="button" data-d="send" aria-pressed="false">Send</button><button type="button" data-d="receive" aria-pressed="false">Receive</button></div><div id="rows"></div></section>
+<section data-page="command" data-group="Reference" data-title="The /packetsk command"><h1>The /packetsk command</h1><p class="lead">Look things up on your server. Needs the permission <code>packetsk.packets</code>, which operators have.</p>
+<table><tbody><tr><td><code>/packetsk list</code></td><td>The most common packets</td></tr><tr><td><code>/packetsk list title</code></td><td>Packets with "title" in their name or fields</td></tr><tr><td><code>/packetsk fields teams</code></td><td>What a packet contains</td></tr><tr><td><code>/packetsk export</code></td><td>Writes everything to <code>plugins/PacketSK/packets.json</code></td></tr></tbody></table></section>
+<section id="packet" hidden></section>
+<div class="pn" id="pn"></div>
+</main><aside id="toc" aria-label="On this page"></aside></div>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),cap=s=>s[0].toUpperCase()+s.slice(1);
+const hl=t=>esc(t).replace(/(&#34;(?:(?!&#34;).)*&#34;)|(\{[^}]*\})|(packet fields?(?: names)?|packet-(?:type|direction))|\b(on packet|on|command|trigger|set(?! experience)|send packet|receive packet|send|receive|cancel event|wait|loop|else if|if|add|delete|silently|to|from|a new|packet part)\b|\b(\d+(?:\.\d+)?)\b(?![;#])/g,(m,s,v,f,k,n)=>s?`<span class="s">${s}</span>`:v?`<span class="v">${v}</span>`:f?`<span class="f">${f}</span>`:k?`<span class="k">${k}</span>`:n?`<span class="n">${n}</span>`:m);
+const box=t=>`<div class="code"><div class="cap"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><span>script.sk</span><button class="ib" type="button" aria-label="Copy code"><svg class="i cp" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg><svg class="i ok2" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button></div><pre tabindex="0">${hl(t)}</pre></div>`;
+for(const c of document.querySelectorAll('.code pre'))c.innerHTML=hl(c.textContent);
+const pages=[...document.querySelectorAll('section[data-page]')].map(e=>({id:e.dataset.page,title:e.dataset.title,group:e.dataset.group,e}));
+const IC={"introduction": "<svg class=\"i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M7 4l12 8-12 8z\"/></svg>", "what-are-packets": "<svg class=\"i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"m4 7 8 6 8-6\"/></svg>", "install": "<svg class=\"i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 4v11m-5-5 5 5 5-5M4 20h16\"/></svg>", "first-script": "<svg class=\"i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6 3h8l5 5v13H6z\"/><path d=\"M14 3v5h5M9 13h6M9 17h4\"/></svg>", "listening": "<svg class=\"i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 12h3l3-7 4 14 3-7h3\"/></svg>", "fields": "<svg class=\"i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 20h4L19 9l-4-4L4 16z\"/></svg>", "cancelling": "<svg class=\"i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"m6 6 12 12\"/></svg>", "sending": "<svg class=\"i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M21 3 10 14M21 3l-7 18-4-7-7-4z\"/></svg>", "parts": "<svg class=\"i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"7\" height=\"7\" rx=\"1\"/><rect x=\"13\" y=\"4\" width=\"7\" height=\"7\" rx=\"1\"/><rect x=\"4\" y=\"13\" width=\"7\" height=\"7\" rx=\"1\"/><rect x=\"13\" y=\"13\" width=\"7\" height=\"7\" rx=\"1\"/></svg>", "sign-gui": "<svg class=\"i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"16\" height=\"10\" rx=\"1\"/><path d=\"M12 14v7M8 9h8\"/></svg>", "waiting": "<svg class=\"i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3 2\"/></svg>", "problems": "<svg class=\"i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 4 2.500 20h19z\"/><path d=\"M12 10v4M12 17h.01\"/></svg>", "syntax": "<svg class=\"i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 6c-2-2-5-2-8-2v14c3 0 6 0 8 2 2-2 5-2 8-2V4c-3 0-6 0-8 2zM12 6v14\"/></svg>", "all-packets": "<svg class=\"i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01\"/></svg>", "command": "<svg class=\"i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m5 7 5 5-5 5M12 18h7\"/></svg>"},AR=["<svg class=\"i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 12h15m-6-6 6 6-6 6\"/></svg>", "<svg class=\"i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M20 12H5m6-6-6 6 6 6\"/></svg>", "<svg class=\"i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M9 3v5M15 3v5M6 8h12v4a6 6 0 0 1-12 0zM12 18v3\"/></svg>"],CH="<svg class=\"i e\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m9 6 6 6-6 6\"/></svg>",LN="<svg class=\"i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 6h16M4 12h10M4 18h13\"/></svg>";
+for(const p of pages)p.e.querySelector('h1').dataset.g=p.group;
+const LISTS=[['Sent to players',p=>p.dir=='send'&&!p.early],['Received from players',p=>p.dir=='receive'&&!p.early],['Before the player joins',p=>p.early]];
+const WHY={parts:'We do not have a simple example for creating this one, because it is made of many smaller parts.',nbt:'We do not have an example for creating this one, because it holds raw game data (NBT) that is hard to write in a script.',big:'You cannot make this one in a script. It holds a large amount of data that only the server can put together.',signed:'You cannot make this one in a script. It holds a signature that only the player\'s game can create.',kick:'There is no example for creating this one, because the game expects it at an exact moment. Sending your own usually disconnects the player.',early:'This packet is sent before the player is in the world, so there is no player yet to send your own to.',move:'There is no example for creating this one. Since Minecraft 26.3, a player may only send one position per tick, so the server would kick anyone who is walking. Change the packet the player sends instead.',pair:'There is no example for creating this one. It only marks where a group of packets begins or ends.',unknown:'PacketSK can notice and cancel this packet, but not read or create it, because PacketEvents does not know what is inside.',leaves:'There is no example for creating this one, because it moves the player away from your server.'};
+let heads=[];
+const spy=()=>{const v=heads.map(x=>x.getBoundingClientRect().top);let on=v.map((t,i)=>t<innerHeight-40&&(v[i+1]??1e9)>130);if(!on.includes(true)&&v.length)on[0]=true;for(const a of document.querySelectorAll('.tl a'))a.classList.toggle('on',!!on[a.dataset.h]);};
+addEventListener('scroll',spy,{passive:true});addEventListener('resize',spy);
+for(const t of [$('toc'),$('mt')])t.addEventListener('click',e=>{const a=e.target.closest('a');if(a){e.preventDefault();$('mt').open=false;heads[a.dataset.h].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}});
+const drawer=on=>{document.documentElement.classList.toggle('drawer',on);$('menu').setAttribute('aria-expanded',on)},slim=on=>{document.documentElement.classList.toggle('slim',on);try{localStorage.setItem('slim',on?1:'')}catch{}};
+let D=null,order=[],by={},dir='';
+const rowsOf=(f,deep=1,l=0)=>f.map(x=>`<tr${l?' class="in"':''}><td${l?` style="padding-left:${l*18}px"`:''}><code>${esc(x.name)}</code></td><td>${esc(x.d)}</td><td>${esc(x.type)}${x.writable?'':' (read only)'}</td></tr>`+(deep&&x.fields&&l<2?rowsOf(x.fields,deep,l+1):'')).join('');
+const table=(f,deep)=>`<table class="fields"><thead><tr><th>Field</th><th>What it is</th><th>Value</th></tr></thead><tbody>${rowsOf(f,deep)}</tbody></table>`;
+const tag=p=>`<span class="tag${p.dir=='send'?'':' in'}">${p.dir}</span>`;
+function packet(p){
+ const from=p.dir=='send';
+ return `<h1 data-g="${LISTS.find(l=>l[1](p))[0]}">${esc(cap(p.name))}</h1><p class="lead">${esc(p.desc)}</p><p>${tag(p)} ${from?'From the server to the player':'From the player to the server'}</p>
+ <h2>${from?'When the server sends it':'When a player sends it'}</h2>${box(p.listen)}
+ <h2>${from?'Send one yourself':'Pretend a player sent it'}</h2>`+(p.create?box(p.create)+(/500[01]/.test(p.create)?`<p class="ok">5000 is a made-up entity number. ${p.name=='spawn entity'?'Pick one that no other entity uses.':'Use <code>protocol id of</code> a real entity instead.'}</p>`:''):`<div class="note"><p>${WHY[p.reason]}</p></div>`)
+ +(p.id=='send-update-health'?'<div class="note"><p>The server also sends a player their own health in <a href="#send-entity-metadata">entity metadata</a>. Change both to keep fake hearts. The script for that is in <a href="#problems">When something goes wrong</a>.</p></div>':'')+(p.name=='disconnect'?'<div class="note"><p>This kicks the player.</p></div>':'')
+ +`<h2>Fields</h2>`+(p.fields.length?`${table(p.fields,1)}${p.fields.some(x=>x.fields)?'<p class="ok">Indented fields are inside the one above them. See <a href="#parts">Packet parts</a>.</p>':''}`:'<p>This packet has no fields'+(p.reason=='unknown'?' that can be read':'')+'.</p>')
+ +(p.full!=p.name&&/bound/.test(p.full)?`<div class="note"><p>This name exists in both directions. When you create one, write <code>new ${esc(p.full)} packet</code>.</p></div>`:'');
+}
+function list(){
+ const q=$('filter').value,was=kind;kind='';const m=norm(q)?new Map((find(q).r||[]).filter(x=>x.e.k!='docs').map((x,i)=>[x.e.id,i])):null;kind=was;
+ const r=D.packets.filter(p=>(!dir||p.dir==dir)&&(!m||m.has(p.id)));if(m)r.sort((a,b)=>m.get(a.id)-m.get(b.id));
+ $('rows').innerHTML=r.map(p=>`<div class="row">${tag(p)}<a href="#${p.id}">${esc(p.name)}</a><p>${esc(p.desc)}</p>${p.fields.length?table(p.fields,0):'<p>No fields.</p>'}</div>`).join('')||'<p>No packet or field matches that.</p>';
+}
+function nav(){
+ const g=[...new Set(pages.map(p=>p.group))];
+ $('nav').innerHTML=g.map(n=>`<h2>${n}</h2>`+pages.filter(p=>p.group==n).map(p=>`<a href="#${p.id}">${IC[p.id]||""}${p.title}</a>`).join('')).join('')+'<h2>Packets</h2>'+(D?LISTS.map(([t,f],i)=>{const l=D.packets.filter(f);return `<details><summary>${AR[i]}${t}<span>${l.length}</span>${CH}</summary>${l.map(p=>`<a href="#${p.id}">${esc(p.name)}</a>`).join('')}</details>`}).join(''):'<p style="padding:0 10px">Loading...</p>');
+}
+function show(){
+ let id=decodeURIComponent(location.hash.slice(1));const pg=pages.find(p=>p.id==id),pk=by[id];
+ if(!pg&&!pk){if(id&&!D)return;if(id&&document.getElementById(id))return;id='introduction'}
+ for(const p of pages)p.e.hidden=p.id!=id;
+ $('packet').hidden=!pk;if(pk)$('packet').innerHTML=packet(pk);
+ for(const a of $('nav').querySelectorAll('a')){const on=a.hash=='#'+id;a.classList.toggle('on',on);if(on){a.setAttribute('aria-current','page');const d=a.closest('details');if(d)d.open=true;const n=$('nav'),y=a.getBoundingClientRect(),z=n.getBoundingClientRect();if(z.height&&(y.top<z.top||y.bottom>z.bottom))n.scrollTop+=y.top-z.top-z.height/3}else a.removeAttribute('aria-current')}
+ const cur=pk?$('packet'):pages.find(p=>p.id==id).e,h=[...cur.querySelectorAll('h2,h3')];
+ const tl=h.map((x,i)=>`<a href="#" class="${x.tagName.toLowerCase()}" data-h="${i}">${esc(x.textContent)}</a>`).join('');
+ $('toc').innerHTML=h.length>1?`<b>${LN}On this page</b><div class="tl">${tl}</div>`:'';$('mt').open=false;$('mt').hidden=h.length<2;$('mt').querySelector('.tl').innerHTML=tl;
+ heads=h;spy();
+ const i=order.findIndex(o=>o.id==id),l=(o,t,c)=>o?`<a class="${c}" href="#${o.id}"><small>${t}</small>${esc(o.title)}</a>`:'';
+ $('pn').innerHTML=l(order[i-1],'Previous','')+l(order[i+1],'Next','nx');
+ drawer(false);scrollTo(0,0);
+}
+// ---- search
+const STOP=new Set('a an the how to do does i is it in of on for with my can make get when what packet packets'.split(' '));
+const SOFT=/^(players?|entity|entities|send|receive|change|show|see|every|other|all|set)$/;
+const norm=t=>t.toLowerCase().replace(/[^a-z0-9 ]+/g,' ').replace(/ +/g,' ').trim();
+const near=(a,b)=>{const m=a.length>6?2:a.length>3?1:0;if(!m||a[0]!=b[0]||Math.abs(a.length-b.length)>m)return false;let p=[...Array(b.length+1).keys()],pp;for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++){c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]!=b[j-1]));if(pp&&a[i-1]==b[j-2]&&a[i-2]==b[j-1])c[j]=Math.min(c[j],pp[j-2]+1)}pp=p;p=c}return p[b.length]<=m};
+// how well one typed word fits a list of words
+const fit=(w,words)=>{let s=0;for(const x of words){if(x==w||x==w+'s'||x+'s'==w)return 1;if(x.startsWith(w))s=Math.max(s,.8);else if(w.length>2&&x.includes(w))s=Math.max(s,.5);else if(s<.45&&near(w,x))s=.45}return s};
+// search words are sorted by importance
+const fitKey=(w,k)=>k.reduce((m,x,i)=>x?Math.max(m,fit(w,[x])*Math.max(6,11.5-i*.6)):m,0);
+let index=[],kind='',hit=0,back=null;
+function build(){
+ const flat=(f,o=[],pre='')=>{for(const x of f){o.push({n:x.name,d:x.d,w:norm(x.name).split(' '),dw:norm(x.d).split(' '),pre});if(x.fields)flat(x.fields,o,pre?pre+' '+x.name:x.name)}return o};
+ index=D.packets.map(p=>({k:p.dir,t:p.name,d:p.desc,id:p.id,w:norm(p.name).split(' '),key:norm(p.words||'').split(' '),dw:norm(p.desc).split(' '),f:flat(p.fields),low:p.early?.6:/^debug|test/.test(p.name)?.7:1}));
+ for(const p of pages){if(p.id=='all-packets'||p.id=='syntax')continue;let cur={k:'docs',t:p.title,sub:p.group,id:p.id,x:''};const parts=[cur];
+  for(const n of p.e.children){if(/^H[123]$/.test(n.tagName)){if(n.tagName!='H1'){cur={k:'docs',t:n.textContent,sub:p.title,id:p.id,h:n.textContent,x:''};parts.push(cur)}}else if(!n.matches('.dia,.code,.go'))cur.x+=n.textContent+' '}
+  for(const c of parts)index.push({...c,d:c.x.trim().slice(0,130),w:norm(c.t).split(' '),key:[],dw:norm(c.x).split(' '),f:[],low:1})}
+ for(const x of D.syntax)index.push({k:'docs',t:x.name.replace(/^\w+: /,''),sub:'Syntax, '+x.name.split(':')[0].toLowerCase(),id:'syntax',h:x.name,d:x.desc,w:norm(x.name).split(' '),key:norm(x.patterns.join(' ')).split(' '),dw:norm(x.desc).split(' '),f:[],low:1});
+}
+function find(q){
+ const n=norm(q);let ws=n.split(' ').filter(w=>w&&!STOP.has(w));if(!ws.length)ws=n.split(' ').filter(Boolean);if(!ws.length)return[];const j=ws.join(' '),glued=ws.join('');
+ const score=e=>{let sum=0,miss=0,field=null,fs=0;const names=norm(e.t);
+  for(const w of ws){let b=Math.max(fit(w,e.w)*10,fitKey(w,e.key),fit(w,e.dw)*2.5);
+   for(const f of e.f){const v=Math.max(fit(w,f.w)*5,fit(w,f.dw)*1.2);if(v>b&&v>fs){fs=v;field=f}if(v>b)b=v}
+   if(b<1.1&&!(SOFT.test(w)&&ws.some(x=>!SOFT.test(x))))miss++;sum+=b}
+  if(names==j||names.replace(/ /g,'')==glued)sum+=40;else if(names.startsWith(j))sum+=14;else if(names.includes(j)||(ws.length==1&&glued.length>3&&names.replace(/ /g,'').includes(glued)))sum+=9;else if(e.key.length>1&&ws.every(w=>fit(w,e.key)))sum+=5;
+  if(ws.length==1&&e.key[0])sum+=16*fit(ws[0],[e.key[0]]);
+  if(!names.includes(j)){const g=e.f.find(f=>norm(f.n)==j||norm((f.pre+' '+f.n).trim())==j);if(g){sum+=8;field=g;miss=0}}
+  sum-=e.w.length*.15;if(names.includes(j))field=null;return{e,field,miss,s:sum*e.low}};
+ let r=index.filter(e=>!kind||e.k==kind).map(score);const all=r.filter(x=>!x.miss&&x.s>0);
+ r=all.length?all:r.filter(x=>x.miss<ws.length&&x.s>4);r.sort((a,b)=>b.s-a.s);const top=r[0]?.s||0;return{ws,r:r.filter(x=>x.s>top*.14)};
+}
+function mark(t,ws){return esc(t).replace(/&#\d+;|[A-Za-z0-9]+/g,x=>{if(x[0]=='&')return x;const l=x.toLowerCase(),w=ws.find(w=>l.startsWith(w)||(w.length>2&&l.includes(w)))||(ws.find(w=>near(w,l))&&l);if(!w)return x;const i=l.indexOf(w);return x.slice(0,i)+'<mark>'+x.slice(i,i+w.length)+'</mark>'+x.slice(i+w.length)})}
+const POP=['health','glow','boss bar','tab list','title','hit','movement keys','fake block'];
+function search(){
+ const q=$('q').value;hit=0;
+ if(!norm(q)){$('hits').innerHTML='<h3>Popular searches</h3>'+POP.map((p,i)=>`<a href="#" data-q="${p}" role="option"${i?'':' class="on"'}>${p}</a>`).join('');return}
+ if(!D){$('hits').innerHTML='<p>The packets are still loading.</p>';return}
+ const {ws,r=[]}=find(q),max=30;
+ $('hits').innerHTML=r.slice(0,max).map((x,i)=>{const e=x.e,f=x.field;return `<a href="#${e.id}" role="option"${e.h?` data-h="${esc(e.h)}"`:''}${f?` data-f="${esc(f.n)}"`:''}${i?'':' class="on"'}>${e.k=='docs'?'':tag({dir:e.k})}<b>${mark(e.t,ws)}</b><small>${e.sub?esc(e.sub)+(e.d?': ':''):''}${mark(e.d,ws)}</small>${f?`<small>Field <b>${mark((f.pre?f.pre+' ':'')+f.n,ws)}</b>: ${mark(f.d,ws)}</small>`:''}</a>`}).join('')+(r.length>max?`<p>${r.length-max} more. Type another word to narrow it down.</p>`:'')||`<p>Nothing found for "${esc(q)}"${kind?'. Try it with All selected':''}.</p>`;$('hits').scrollTop=0;
+}
+const vv=window.visualViewport,room=()=>{const s=$('pal').style;if(vv&&innerWidth<=800&&!$('pal').hidden){s.height=vv.height+'px';s.top=vv.offsetTop+'px'}else s.height=s.top=''};vv?.addEventListener('resize',room);vv?.addEventListener('scroll',room);
+function pal(on){if(on){if(!$('pal').hidden)return;back=document.activeElement;$('pal').hidden=false;document.documentElement.classList.add('lock');$('q').select();$('q').focus();search();room()}else if(!$('pal').hidden){$('pal').hidden=true;document.documentElement.classList.remove('lock');back?.focus?.({preventScroll:true})}}
+function pick(a){
+ if(a.dataset.q){$('q').value=a.dataset.q;$('q').focus();search();return}
+ const id=a.hash.slice(1),{h,f}=a.dataset;pal(false);if(location.hash!='#'+id)history.pushState(null,'','#'+id);show();
+ const cur=[...document.querySelectorAll('main>section')].find(x=>!x.hidden),t=h?[...cur.querySelectorAll('h2,h3')].find(x=>x.textContent==h):f?[...cur.querySelectorAll('.fields code')].find(x=>x.textContent==f)?.closest('tr'):null;
+ if(t){t.scrollIntoView({block:h?'start':'center'});t.classList.add('flash');setTimeout(()=>t.classList.remove('flash'),2200)}
+}
+async function load(v){
+ const r=await fetch('data/'+v.file);if(!r.ok)throw 0;const d=await r.json();
+ D={...v,packets:d.filter(x=>x.kind=='packet'),syntax:d.filter(x=>x.kind=='syntax')};by=Object.fromEntries(D.packets.map(p=>[p.id,p]));
+ order=[...pages,...LISTS.flatMap(([,f])=>D.packets.filter(f)).map(p=>({id:p.id,title:p.name}))];
+ $('needs').innerHTML=D.needs.map(n=>`<tr><td>${esc(n[0])}</td><td>${esc(n[1])}</td></tr>`).join('');
+ $('count').textContent=`${D.packets.length} packet types in Minecraft ${D.minecraft}. Open a packet for code examples and the fields inside of its parts.`;
+ $('syntax').innerHTML=D.syntax.map(s=>`<h2>${esc(s.name)}</h2><p>${esc(s.desc)}</p>${s.patterns.map(p=>`<p><code>${esc(p)}</code></p>`).join('')}${s.example?box(s.example):''}`).join('');
+ build();nav();list();show();
+}
+let V=[];const start=async()=>{nav();show();
+ try{V=await(await fetch('data/versions.json')).json();$('ver').innerHTML=V.map(v=>`<option value="${esc(v.version)}">v${esc(v.version)}</option>`).join('');
+ let s=null;try{s=localStorage.getItem('v')}catch{}const v=V.find(x=>x.version==s)||V[0];$('ver').value=v.version;await load(v)}catch(e){console.error(e);$('nav').lastElementChild.textContent='The packet list could not be loaded. Reload the page to try again.'}};
+$('ver').onchange=()=>{const v=V.find(x=>x.version==$('ver').value);if(!v)return;try{localStorage.setItem('v',v.version)}catch{}load(v)};
+addEventListener('hashchange',show);$('theme').onclick=()=>{const l=document.documentElement.classList.toggle('light');try{localStorage.setItem('theme',l?'light':'dark')}catch{}};$('q').oninput=search;$('open').onclick=()=>pal(true);$('shut').onclick=()=>pal(false);addEventListener('popstate',show);
+$('pal').onmousedown=e=>{if(e.target==$('pal'))pal(false)};$('hits').onclick=e=>{const a=e.target.closest('a');if(a&&!e.ctrlKey&&!e.metaKey){e.preventDefault();pick(a)}};$('hits').onmousemove=e=>{const a=e.target.closest('a');if(a&&a.className!='on'){for(const x of $('hits').querySelectorAll('.on'))x.className='';a.className='on'}};
+$('kind').onclick=e=>{const b=e.target.closest('button');if(!b)return;kind=b.dataset.k;for(const x of $('kind').children)x.setAttribute('aria-pressed',x==b);search();$('q').focus()};
+addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()=='k'){e.preventDefault();pal($('pal').hidden)}else if(e.key=='/'&&$('pal').hidden&&!/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)){e.preventDefault();pal(true)}else if(e.key=='Escape'){pal(false);drawer(false)}else if(e.key=='Tab'&&!$('pal').hidden){const f=[$('q'),$('shut'),...$('kind').children],i=f.indexOf(document.activeElement);e.preventDefault();f[(i+(e.shiftKey?-1:1)+f.length)%f.length].focus()}});
+$('filter').oninput=()=>D&&list();
+$('q').onkeydown=e=>{const a=[...$('hits').querySelectorAll('a')],i=a.findIndex(x=>x.className=='on');if(!a.length)return;if(/^Arrow(Up|Down)$/.test(e.key)){e.preventDefault();if(a[i])a[i].className='';const n=a[(i+(e.key=='ArrowDown'?1:-1)+a.length)%a.length];n.className='on';n.scrollIntoView({block:'nearest'})}else if(e.key=='Enter'){e.preventDefault();pick(a[i]||a[0])}};
+$('menu').onclick=()=>drawer(true);$('shutside').onclick=$('shade').onclick=()=>drawer(false);$('fold').onclick=()=>{slim(true);$('expand').focus()};$('expand').onclick=()=>{slim(false);$('fold').focus()};$('open2').onclick=()=>pal(true);
+document.querySelector('.bar').onclick=e=>{const b=e.target.closest('button');if(!b||!D)return;dir=b.dataset.d;for(const x of b.parentNode.querySelectorAll('button'))x.setAttribute('aria-pressed',x==b);list()};
+document.addEventListener('click',e=>{const n=e.target.closest('nav a');if(n)drawer(false);
+ const b=e.target.closest('.code button');if(b){const c=b.closest('.code'),p=c.querySelector('pre'),n=c.querySelector('.cap span');navigator.clipboard.writeText(p.textContent).then(()=>{c.classList.add('done');setTimeout(()=>c.classList.remove('done'),1400)},()=>{const r=document.createRange();r.selectNodeContents(p);const s=getSelection();s.removeAllRanges();s.addRange(r);n.textContent='Press Ctrl+C'})}});
+start();
+}
+</script></body></html>
