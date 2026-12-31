@@ -6,8 +6,8 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='1' y='4' width='22' height='16' rx='4' fill='%2340b580'/%3E%3Cpath d='M6 10h9m-3-3 3 3-3 3' stroke='%23121212' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="fonts.css">
 <style>
-:root{color-scheme:dark;--bg:#121212;--side:#191919;--ink:#ebebeb;--dim:#a6a6a6;--line:#2b2b2b;--code:#191919;--sec:#212121;--hov:#2a2a2a;--ac:#40b580;--acbg:#40b5801a;--info:#4c8dff;--out:#8ab4ff;--outbg:#1c2536;--in:#f09ad3;--inbg:#33202e;--str:#8fd6b4;--num:#f0b98a}
-:root.light{color-scheme:light;--bg:#f5f5f5;--side:#f1f1f1;--ink:#171717;--dim:#646464;--line:#dfdfdf;--code:#f1f1f1;--sec:#ebebeb;--hov:#e4e4e4;--ac:#1c7a50;--acbg:#1c7a501f;--info:#2563eb;--out:#1d5fd6;--outbg:#dfe9fb;--in:#a62c81;--inbg:#f8e0f0;--str:#0b7050;--num:#9c4600}
+:root{color-scheme:dark;--bg:#121212;--side:#191919;--ink:#ebebeb;--dim:#a6a6a6;--line:#2b2b2b;--code:#191919;--sec:#212121;--hov:#2a2a2a;--ac:#40b580;--acbg:#40b5801a;--info:#4c8dff;--out:#8ab4ff;--outbg:#1c2536;--in:#f09ad3;--inbg:#33202e;--str:#8fd6b4;--num:#f0b98a;--com:#767676}
+:root.light{color-scheme:light;--bg:#f5f5f5;--side:#f1f1f1;--ink:#171717;--dim:#646464;--line:#dfdfdf;--code:#f1f1f1;--sec:#ebebeb;--hov:#e4e4e4;--ac:#1c7a50;--acbg:#1c7a501f;--info:#2563eb;--out:#1d5fd6;--outbg:#dfe9fb;--in:#a62c81;--inbg:#f8e0f0;--str:#0b7050;--num:#9c4600;--com:#7b7b7b}
 *{box-sizing:border-box;min-width:0}html{scroll-padding-top:40px;overflow-y:scroll;scrollbar-gutter:stable}html.lock{overflow:hidden}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 Geist,system-ui,sans-serif;overflow-x:clip}
 a{color:inherit;font-weight:500;text-decoration:underline;text-decoration-color:var(--ac);text-decoration-thickness:1.5px;text-underline-offset:4px}main a:hover{color:var(--ac)}
@@ -40,7 +40,7 @@ main h2{font-size:24px;line-height:1.33;font-weight:600;margin:44px 0 14px}main 
 main p.lead{font-size:18px;line-height:28px;color:var(--dim);margin-bottom:30px}
 .code{margin:16px 0 22px;border:1px solid var(--line);border-radius:12px;background:var(--code);overflow:hidden}.cap{display:flex;align-items:center;gap:8px;height:39px;padding:0 6px 0 15px;border-bottom:1px solid var(--line);font-size:13.5px;color:var(--dim)}.cap .ib{margin-left:auto;width:30px;height:30px}.cap .ib svg{width:15px;height:15px}.cap .ok2,.done .cp{display:none}.done .ok2{display:block;color:var(--ac)}
 .code pre{margin:0;padding:14px 16px;overflow-x:auto;font:13.5px/1.6 'JetBrains Mono',ui-monospace,monospace;tab-size:4}
-.k{color:var(--out)}.f{color:var(--in)}.s{color:var(--str)}.n{color:var(--num)}.v{font-weight:500}
+.c{color:var(--com)}.k{color:var(--out)}.f{color:var(--in)}.s{color:var(--str)}.n{color:var(--num)}.v{font-weight:500}
 .tag{display:inline-block;font-size:13px;line-height:20px;font-weight:500;padding:2px 8px;border-radius:6px;background:var(--outbg);color:var(--out)}.tag.in{background:var(--inbg);color:var(--in)}
 .note{position:relative;border:1px solid var(--line);background:var(--side);border-radius:12px;padding:13px 16px 13px 26px;margin:18px 0;font-size:14.5px;line-height:1.6;color:var(--dim)}.note::before{content:"";position:absolute;left:9px;top:10px;bottom:10px;width:2px;border-radius:2px;background:var(--info)}.note p{margin:0}.note p+p{margin-top:8px}.note a,.note code{color:var(--ink)}
 .ok{font-size:14px;color:var(--dim)}
@@ -303,7 +303,7 @@ on packet send entity metadata:
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),cap=s=>s[0].toUpperCase()+s.slice(1);
-const hl=t=>esc(t).replace(/(&#34;(?:(?!&#34;).)*&#34;)|(\{[^}]*\})|(packet fields?(?: names)?|packet-(?:type|direction))|\b(on packet|on|command|trigger|set(?! experience)|send packet|receive packet|send|receive|cancel event|wait|loop|else if|if|add|delete|silently|to|from|a new|packet part)\b|\b(\d+(?:\.\d+)?)\b(?![;#])/g,(m,s,v,f,k,n)=>s?`<span class="s">${s}</span>`:v?`<span class="v">${v}</span>`:f?`<span class="f">${f}</span>`:k?`<span class="k">${k}</span>`:n?`<span class="n">${n}</span>`:m);
+const hl=t=>esc(t).replace(/((?<!&)#.*$)|(&#34;(?:(?!&#34;).)*&#34;)|(\{[^}]*\})|(packet fields?(?: names)?|packet-(?:type|direction))|\b(on packet|on|command|trigger|set(?! experience)|send packet|receive packet|send|receive|cancel event|wait|loop|else if|if|add|delete|silently|to|from|a new|packet part)\b|\b(\d+(?:\.\d+)?)\b(?![;#])/gm,(m,c,s,v,f,k,n)=>c?`<span class="c">${c}</span>`:s?`<span class="s">${s}</span>`:v?`<span class="v">${v}</span>`:f?`<span class="f">${f}</span>`:k?`<span class="k">${k}</span>`:n?`<span class="n">${n}</span>`:m);
 const box=t=>`<div class="code"><div class="cap"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><span>script.sk</span><button class="ib" type="button" aria-label="Copy code"><svg class="i cp" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg><svg class="i ok2" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button></div><pre tabindex="0">${hl(t)}</pre></div>`;
 for(const c of document.querySelectorAll('.code pre'))c.innerHTML=hl(c.textContent);
 const pages=[...document.querySelectorAll('section[data-page]')].map(e=>({id:e.dataset.page,title:e.dataset.title,group:e.dataset.group,e}));
